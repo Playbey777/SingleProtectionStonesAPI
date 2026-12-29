@@ -5,8 +5,8 @@ import org.playbey.singleprotectionstonesapi.managers.PSAPIHandler;
 
 public class SingleProtectionStonesAPI extends JavaPlugin {
 
-    private static SingleProtectionStonesAPI instance;
-    private static PSAPIHandler implementation;
+    private static volatile SingleProtectionStonesAPI instance;
+    private static volatile PSAPIHandler implementation;
 
     @Override
     public void onEnable() {
@@ -15,21 +15,37 @@ public class SingleProtectionStonesAPI extends JavaPlugin {
         getLogger().info("Waiting for implementation registration...");
     }
 
+    @Override
+    public void onDisable() {
+        implementation = null;
+        instance = null;
+    }
+
     public static SingleProtectionStonesAPI getInstance() {
         return instance;
     }
 
+    public static boolean isAvailable() {
+        return implementation != null;
+    }
+
     public static PSAPIHandler getAPI() {
-        if (implementation == null) {
+        PSAPIHandler handler = implementation;
+        if (handler == null) {
             throw new IllegalStateException("SingleProtectionStones core plugin is not loaded or hasn't registered the API yet!");
         }
-        return implementation;
+        return handler;
     }
 
     public static void registerImplementation(PSAPIHandler handler) {
         implementation = handler;
-        if (instance != null) {
-            instance.getLogger().info("API Implementation registered successfully!");
+        SingleProtectionStonesAPI plugin = instance;
+        if (plugin != null && handler != null) {
+            plugin.getLogger().info("API Implementation registered successfully!");
         }
+    }
+
+    public static void unregisterImplementation() {
+        implementation = null;
     }
 }

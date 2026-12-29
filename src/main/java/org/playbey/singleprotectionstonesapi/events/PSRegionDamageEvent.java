@@ -15,23 +15,42 @@ public class PSRegionDamageEvent extends Event implements Cancellable {
 
     public PSRegionDamageEvent(PSRegion region, int damage, String explosionType) {
         this.region = region;
-        this.damage = damage;
+        this.damage = Math.max(0, damage);
         this.explosionType = explosionType;
     }
 
-    public PSRegion getRegion() { return region; }
-    public int getDamage() { return damage; }
-    public void setDamage(int damage) { this.damage = damage; }
-    public String getExplosionType() { return explosionType; }
+    public PSRegion getRegion() {
+        return region;
+    }
+
+    public int getDamage() {
+        return damage;
+    }
+
+    public void setDamage(int damage) {
+        this.damage = Math.max(0, damage);
+    }
+
+    public String getExplosionType() {
+        return explosionType;
+    }
 
     @Override
-    public boolean isCancelled() { return cancelled; }
+    public boolean isCancelled() {
+        return cancelled;
+    }
 
     @Override
-    public void setCancelled(boolean cancel) { this.cancelled = cancel; }
+    public void setCancelled(boolean cancel) {
+        this.cancelled = cancel;
+    }
 
     @Override
-    public HandlerList getHandlers() { return handlers; }
+    public HandlerList getHandlers() {
+        return handlers;
+    }
 
-    public static HandlerList getHandlerList() { return handlers; }
+    public static HandlerList getHandlerList() {
+        return handlers;
+    }
 }

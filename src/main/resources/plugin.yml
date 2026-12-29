@@ -1,5 +1,5 @@
 name: SingleProtectionStonesAPI
-version: 1.0.0
+version: ${project.version}
 main: org.playbey.singleprotectionstonesapi.SingleProtectionStonesAPI
 api-version: 1.16
 authors: [PlayBey]
